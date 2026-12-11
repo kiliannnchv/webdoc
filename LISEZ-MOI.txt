@@ -1,0 +1,26 @@
+WEBDOCUMENTAIRE — L'alternance, un parcours du combattant
+==========================================================
+
+OUVRIR
+  Double-clique sur index.html (Chrome, Edge ou Firefox). Aucune installation, fonctionne sans internet
+  (sans internet, les polices Playfair Display / Archivo sont remplacées par Georgia / Arial).
+
+PRÉSENTER
+  - Molette ou pavé tactile : on avance dans le webdoc.
+  - Flèches, Espace, Page suivante / précédente (ou télécommande de présentation) : étape suivante / précédente.
+  - F : plein écran.  Échap : ferme un « petit fichier ».
+  - Écran final : un trait au milieu, « Les étudiants » à gauche, « Entreprises » à droite.
+    Clique sur un rond puis ferme son fichier : les ronds qui en découlent apparaissent.
+    Les ronds qui concernent les deux côtés n'apparaissent que quand leurs ronds des deux côtés ont été lus,
+    et ils s'installent dans un trou qui s'ouvre dans le trait.
+    Un point lu devient vert ; un lien devient vert quand ses deux points le sont.
+  - Bouton « Réinitialiser » : on revient aux deux ronds de départ (pratique avant la soutenance).
+
+MODIFIER LES TEXTES
+  Tout est dans contenu.js (titre, problématique, statistiques, dates de la frise, l'écran « L'école et le travail »
+  (partie ecoleTravail : ajoute ou retire des lignes dans « items »), les 14 points du dernier écran).
+  Pour chaque point : « cote » ("gauche", "droite" ou "centre") et « parents » (les ronds à lire avant qu'il apparaisse).
+  Ouvre-le avec le Bloc-notes, modifie le texte entre guillemets, enregistre, puis F5 dans le navigateur.
+
+CHANGER L'IMAGE
+  Remplace img/ecran-1.png par ta propre image (même nom), ou change le chemin "image" dans contenu.js.

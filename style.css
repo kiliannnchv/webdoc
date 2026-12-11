@@ -1,0 +1,270 @@
+:root {
+  --encre: #1b1b1b;
+  --gris: #6c6c6c;
+  --gris-clair: #d6d6d6;
+  --vert: #2f9e5b;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Archivo", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body {
+  margin: 0;
+  background: #e8e8e8;
+  color: var(--encre);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* La scène reste fixe : c'est le défilement qui pilote ce qu'on voit */
+#scene { position: fixed; inset: 0; overflow: hidden; }
+.fond {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #ffffff 30%, #dcdcdc 100%);
+}
+.calque { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.calque.actif { pointer-events: auto; }
+
+/* ---------- 1. Titre + mon histoire ---------- */
+#calque-titre {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center;
+  gap: 5vw; padding: 0 7vw;
+}
+.titre-texte { display: flex; flex-direction: column; gap: 1.2rem; }
+#calque-titre h1 { font-size: clamp(2.2rem, 4.6vw, 5rem); }
+#calque-titre .cadre { margin: 0; width: 100%; }
+.accroche {
+  margin: 1rem 0 0; padding-top: 0.8rem; border-top: 2px solid var(--encre); max-width: 26ch;
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 1.7vw, 1.7rem); line-height: 1.3;
+}
+.surtitre {
+  margin: 0; font-size: clamp(0.7rem, 0.9vw, 0.95rem); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gris);
+}
+h1 {
+  margin: 0; font-family: var(--serif); font-weight: 900;
+  font-size: clamp(2.4rem, 6vw, 6.2rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 14ch;
+}
+.auteur { margin: 0; color: var(--gris); font-size: clamp(0.85rem, 1vw, 1.05rem); }
+.problematique { margin-top: 2.2rem; max-width: 62ch; }
+.problematique p {
+  margin: 0.6rem 0 0; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1rem, 1.55vw, 1.55rem); line-height: 1.45;
+}
+.etiquette {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  border-top: 2px solid var(--encre); padding-top: 0.5rem;
+}
+
+/* ---------- 2. Ma question de départ ---------- */
+#calque-image {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.9rem; padding: 0 8vw; text-align: center;
+}
+.question { width: min(1100px, 84vw); will-change: transform; }
+.question p {
+  margin: 1rem auto 0; max-width: 36ch; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.3;
+}
+.titre-image {
+  margin: 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(1.6rem, 3.2vw, 3.2rem); line-height: 1.1;
+}
+.cadre {
+  margin: 0.8rem 0 0; width: min(66vw, 118vh, 1150px); background: #fff;
+  border-radius: 12px; overflow: hidden; border: 1px solid #d4d4d4;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.16), 0 6px 16px rgba(0, 0, 0, 0.06);
+  will-change: transform;
+}
+.cadre-barre { display: flex; gap: 7px; padding: 10px 14px; background: #f0f0f0; border-bottom: 1px solid #e0e0e0; }
+.cadre-barre span { width: 11px; height: 11px; border-radius: 50%; background: #cfcfcf; }
+.cadre img { display: block; width: 100%; height: auto; }
+.legende-image {
+  margin: 0.4rem 0 0; max-width: 60ch; color: #444;
+  font-size: clamp(0.85rem, 1.05vw, 1.1rem); line-height: 1.45;
+}
+
+/* ---------- 3. Statistiques ---------- */
+#plan-stats { position: absolute; inset: 0; }
+.stat { position: absolute; top: 0; max-width: 30vw; will-change: transform; }
+.stat .chiffre { display: block; font-family: var(--serif); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
+.stat .texte { display: block; margin-top: 0.5rem; line-height: 1.35; }
+.stat .source { display: block; margin-top: 0.35rem; font-size: 0.72rem; color: var(--gris); letter-spacing: 0.04em; }
+.stat.grande .chiffre { font-size: clamp(3.5rem, 8.5vw, 9rem); }
+.stat.grande .texte { font-size: clamp(0.95rem, 1.25vw, 1.3rem); max-width: 24ch; }
+.stat.moyenne .chiffre { font-size: clamp(2.2rem, 4.6vw, 5rem); }
+.stat.moyenne .texte { font-size: clamp(0.85rem, 1vw, 1.05rem); max-width: 26ch; }
+.stat.petite .chiffre { font-size: clamp(1.5rem, 2.6vw, 2.8rem); }
+.stat.petite .texte { font-size: clamp(0.78rem, 0.85vw, 0.9rem); max-width: 22ch; color: #333; }
+
+/* ---------- 4. Frise ---------- */
+.titre-frise {
+  position: absolute; top: 9vh; left: 6vw; margin: 0;
+  font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 3rem);
+}
+#piste-frise { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+.ligne-frise { position: absolute; left: 0; top: 52%; height: 3px; background: var(--gris-clair); }
+.ligne-remplie { position: absolute; left: 0; top: 0; height: 100%; width: 0; background: var(--encre); }
+.pointe {
+  position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+  width: 0; height: 0; border-left: 34px solid var(--encre);
+  border-top: 22px solid transparent; border-bottom: 22px solid transparent;
+}
+.date {
+  position: absolute; top: 52%; width: 30vw; transform: translate(-50%, 0);
+  text-align: center; opacity: 0.25; transition: opacity 0.4s ease;
+}
+.date::before {
+  content: ""; position: absolute; left: 50%; top: -11px; width: 22px; height: 22px; margin-left: -11px;
+  border-radius: 50%; background: #fff; border: 3px solid var(--gris-clair); transition: border-color 0.4s, background 0.4s;
+}
+.date.vue { opacity: 1; }
+.date.vue::before { border-color: var(--encre); background: var(--encre); }
+.date .annee {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 26px);
+  font-family: var(--serif); font-weight: 900; font-size: clamp(2.6rem, 6vw, 6.5rem); line-height: 1;
+}
+.date .titre { margin: 34px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.6rem); }
+.date .texte { margin: 0.5rem auto 0; max-width: 32ch; font-size: clamp(0.85rem, 1vw, 1.05rem); line-height: 1.4; color: #333; }
+.source-frise { position: absolute; left: 6vw; bottom: 6vh; margin: 0; font-size: 0.72rem; color: var(--gris); }
+
+/* ---------- 5. L'école et le travail ---------- */
+/* Les tailles sont en « em » : app.js réduit la taille de base si l'écran est trop petit pour tout afficher */
+#calque-et {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 5vh 6vw 4vh; font-size: var(--fs, 16px);
+}
+.tete-et { text-align: center; }
+.titre-et {
+  margin: 0.4em 0 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(1.6em, 3vw, 3em); line-height: 1.1;
+}
+.colonnes-et {
+  width: min(1200px, 100%); margin-top: 3vh;
+  display: grid; grid-template-columns: 1fr 3px 1fr; column-gap: 4vw;
+}
+.trait-et { background: var(--encre); transform-origin: top; transform: scaleY(var(--t, 0)); }
+.col-et h3 {
+  margin: 0 0 0.6em; font-family: var(--serif); font-weight: 900; line-height: 1;
+  font-size: clamp(1.8em, 3.4vw, 3.6em);
+}
+#col-ecole { text-align: right; }
+.col-et ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.2em; }
+.item-et { opacity: 0; transform: translateX(var(--dx, 0)); transition: opacity 0.5s ease, transform 0.5s ease; }
+#col-ecole .item-et { --dx: -28px; }
+#col-travail .item-et { --dx: 28px; }
+.item-et.vu { opacity: 1; transform: none; }
+.item-et .repere {
+  display: block; font-family: var(--serif); font-weight: 900; line-height: 1.05;
+  font-size: clamp(1.15em, 2vw, 2.1em);
+}
+.item-et .texte {
+  display: block; margin-top: 0.3em; max-width: 46ch; color: #333; line-height: 1.4;
+  font-size: clamp(0.8em, 0.95vw, 1em);
+}
+#col-ecole .texte { margin-left: auto; }
+.item-et .source { display: block; margin-top: 0.2em; font-size: 0.68em; color: var(--gris); letter-spacing: 0.04em; }
+/* Au milieu, sous le trait : la statistique qui relie l'école et le travail */
+.centre-et {
+  margin: 2.2vh 0 0; max-width: 46ch; text-align: center;
+  padding: 0.9em 1.4em; border-top: 3px solid var(--encre);
+  opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.centre-et.vu { opacity: 1; transform: none; }
+.centre-et .repere { display: block; font-family: var(--serif); font-weight: 900; line-height: 1.05; font-size: clamp(1.4em, 2.6vw, 2.6em); }
+.centre-et .texte { display: block; margin-top: 0.35em; color: #333; line-height: 1.4; font-size: clamp(0.85em, 1vw, 1.05em); }
+.centre-et .source { display: block; margin-top: 0.25em; font-size: 0.68em; color: var(--gris); letter-spacing: 0.04em; }
+
+/* ---------- 6. Réseau ---------- */
+#reseau {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  width: min(1000px, 84vw); height: min(80vh, 860px);
+  --r: clamp(28px, 5vh, 46px); /* taille des ronds : s'adapte à la hauteur de l'écran */
+}
+/* Le trait du milieu (il se dessine de haut en bas, puis s'ouvre autour des ronds du centre) */
+.trait-reseau { position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--t, 0)); }
+#trait-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#trait-svg line { stroke: var(--encre); stroke-width: 3; vector-effect: non-scaling-stroke; }
+#liens { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#liens line {
+  stroke: #9a9a9a; stroke-width: 2; vector-effect: non-scaling-stroke;
+  opacity: 0; transition: stroke 0.5s ease, opacity 0.6s ease 0.25s;
+}
+#liens line.visible { opacity: 1; }
+#liens line.vert { stroke: var(--vert); stroke-width: 3; }
+.rond {
+  position: absolute; width: var(--r); height: var(--r); margin: calc(var(--r) / -2) 0 0 calc(var(--r) / -2); padding: 0;
+  border-radius: 50%; border: none; cursor: pointer; background: #cfcfcf;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transform: scale(var(--s, 0)); transition: background 0.4s ease, box-shadow 0.2s ease;
+}
+/* Les ronds qui se débloquent grandissent avec un petit rebond */
+.rond.debloquable { transition: background 0.4s ease, box-shadow 0.2s ease, transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.35); }
+.rond.cache { pointer-events: none; }
+/* Les deux ronds de départ sont plus grands */
+.rond.racine { width: calc(var(--r) * 1.35); height: calc(var(--r) * 1.35); margin: calc(var(--r) * -0.675) 0 0 calc(var(--r) * -0.675); }
+.rond.racine .nom { font-size: clamp(0.75rem, 1.9vh, 0.9rem); color: var(--encre); }
+.rond:hover, .rond:focus-visible { box-shadow: 0 0 0 6px rgba(27, 27, 27, 0.12); outline: none; }
+.rond.vu { background: var(--vert); }
+.rond .nom {
+  position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%);
+  white-space: nowrap; font-size: clamp(0.62rem, 1.6vh, 0.74rem); font-weight: 600; color: var(--gris); pointer-events: none;
+  background: rgba(250, 250, 250, 0.92); padding: 1px 6px; border-radius: 4px; /* reste lisible quand un lien passe derrière */
+}
+.rond.vu .nom { color: var(--vert); }
+/* Ronds du centre : le nom passe à droite du rond, pour ne pas toucher le rond suivant sur le trait */
+.rond.centre .nom { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.bas-reseau {
+  position: absolute; left: 0; right: 0; bottom: 2.5vh; display: flex; gap: 1.5rem;
+  justify-content: center; align-items: center; font-size: 0.85rem;
+}
+.consigne { margin: 0; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gris); }
+.compteur { margin: 0; color: var(--gris); }
+.compteur.fini { color: var(--vert); font-weight: 700; }
+.reinit {
+  font: inherit; font-size: 0.75rem; color: var(--gris); background: none; border: 1px solid #bbb;
+  border-radius: 99px; padding: 0.3rem 0.8rem; cursor: pointer;
+}
+
+/* ---------- Indications ---------- */
+.indice {
+  position: fixed; left: 50%; bottom: 4vh; transform: translateX(-50%); margin: 0;
+  font-size: 0.8rem; letter-spacing: 0.14em; color: var(--gris); transition: opacity 0.4s;
+  animation: flotte 2s ease-in-out infinite;
+}
+@keyframes flotte { 50% { transform: translate(-50%, 6px); } }
+.progression { position: fixed; left: 0; right: 0; top: 0; height: 3px; background: transparent; }
+#barre { height: 100%; width: 0; background: var(--encre); opacity: 0.7; }
+
+/* ---------- Le « petit fichier » ---------- */
+.fichier { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; }
+.fichier-fond { position: absolute; inset: 0; background: rgba(20, 20, 20, 0.35); backdrop-filter: blur(3px); }
+.fichier-fenetre {
+  position: relative; width: min(560px, 90vw); background: #fbfbf8; border-radius: 4px 10px 10px 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28); animation: ouvre 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes ouvre { from { transform: scale(0.85) translateY(20px); opacity: 0; } }
+.fichier-barre {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.55rem 0.6rem 0.55rem 1rem; background: #ececec; border-radius: 4px 10px 0 0;
+  border-bottom: 1px solid #ddd;
+}
+.fichier-onglet { font-size: 0.78rem; font-weight: 600; color: var(--gris); }
+.fichier-onglet::before { content: "📄 "; }
+.fichier-fermer {
+  width: 30px; height: 30px; border: none; border-radius: 6px; background: transparent;
+  font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--gris);
+}
+.fichier-fermer:hover { background: #ddd; color: var(--encre); }
+.fichier-contenu { padding: 1.6rem 1.8rem 1.8rem; }
+.fichier-contenu h3 { margin: 0 0 0.9rem; font-family: var(--serif); font-weight: 700; font-size: 1.6rem; line-height: 1.15; }
+#fichier-texte p { margin: 0 0 0.8rem; font-size: 1.02rem; line-height: 1.55; }
+.fichier-source { margin: 1rem 0 0; padding-top: 0.7rem; border-top: 1px solid #e2e2e2; font-size: 0.75rem; color: var(--gris); }
+
+@media (prefers-reduced-motion: reduce) {
+  .indice { animation: none; }
+  .fichier-fenetre { animation: none; }
+}

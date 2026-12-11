@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'alternance, un parcours du combattant — Webdocumentaire</title>
+  <!-- Polices (si pas d'internet, des polices de secours prennent le relais) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hauteur de défilement : définie par app.js -->
+  <div id="defilement" aria-hidden="true"></div>
+
+  <main id="scene">
+    <div class="fond" aria-hidden="true"></div>
+
+    <!-- 1. Titre + mon histoire : le titre à gauche, mon application de suivi à droite.
+         Très peu de texte : c'est à l'oral que je raconte pourquoi j'ai choisi ce sujet. -->
+    <section class="calque" id="calque-titre" aria-label="Titre">
+      <div class="titre-texte">
+        <p class="surtitre" data-txt="titre.surtitre"></p>
+        <h1 data-txt="titre.nom"></h1>
+        <p class="auteur" data-txt="titre.auteur"></p>
+        <p class="accroche" data-txt="titre.accroche"></p>
+      </div>
+      <figure class="cadre">
+        <div class="cadre-barre" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img id="image-cadre" alt="" />
+      </figure>
+    </section>
+
+    <!-- 2. Ma question de départ (la problématique), seule à l'écran -->
+    <section class="calque" id="calque-image" aria-label="Ma question de départ">
+      <div class="question">
+        <span class="etiquette" data-txt="question.etiquette"></span>
+        <p data-txt="question.texte"></p>
+      </div>
+    </section>
+
+    <!-- 3. Statistiques -->
+    <section class="calque" id="calque-stats" aria-label="Statistiques">
+      <div id="plan-stats"></div>
+    </section>
+
+    <!-- 4. Frise -->
+    <section class="calque" id="calque-frise" aria-label="Frise chronologique">
+      <h2 class="titre-frise" data-txt="frise.titre"></h2>
+      <div id="piste-frise">
+        <div class="ligne-frise"><div class="ligne-remplie"></div><div class="pointe"></div></div>
+      </div>
+      <p class="source-frise" data-txt="frise.source"></p>
+    </section>
+
+    <!-- 5. L'école et le travail -->
+    <section class="calque" id="calque-et" aria-label="L'école et le travail">
+      <header class="tete-et">
+        <p class="surtitre" data-txt="ecoleTravail.surtitre"></p>
+        <h2 class="titre-et" data-txt="ecoleTravail.titre"></h2>
+      </header>
+      <div class="colonnes-et">
+        <div class="col-et" id="col-ecole"><h3 data-txt="ecoleTravail.ecole.nom"></h3><ul></ul></div>
+        <div class="trait-et" aria-hidden="true"></div>
+        <div class="col-et" id="col-travail"><h3 data-txt="ecoleTravail.travail.nom"></h3><ul></ul></div>
+      </div>
+      <!-- Au milieu, sous le trait : ce qui relie les deux mondes -->
+      <div class="centre-et">
+        <span class="repere" data-txt="ecoleTravail.centre.repere"></span>
+        <span class="texte" data-txt="ecoleTravail.centre.texte"></span>
+        <span class="source" data-txt="ecoleTravail.centre.source"></span>
+      </div>
+    </section>
+
+    <!-- 6. Réseau -->
+    <section class="calque" id="calque-reseau" aria-label="Points d'information">
+      <div id="reseau">
+        <!-- Le trait du milieu : étudiants à gauche, entreprises à droite. Il s'ouvre là où un rond concerne les deux. -->
+        <div class="trait-reseau" aria-hidden="true"><svg id="trait-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+        <svg id="liens" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="bas-reseau">
+        <p class="consigne" data-txt="reseau.consigne"></p>
+        <p class="compteur" id="compteur"></p>
+        <button class="reinit" id="reinit" type="button">Réinitialiser</button>
+      </div>
+    </section>
+
+    <!-- Indications -->
+    <p class="indice" id="indice-scroll">scroll ↓</p>
+    <div class="progression" aria-hidden="true"><div id="barre"></div></div>
+  </main>
+
+  <!-- Le « petit fichier » qui s'ouvre au clic sur un rond -->
+  <div id="fichier" class="fichier" hidden>
+    <div class="fichier-fond" data-fermer></div>
+    <article class="fichier-fenetre" role="dialog" aria-modal="true" aria-labelledby="fichier-titre">
+      <header class="fichier-barre">
+        <span class="fichier-onglet" id="fichier-nom"></span>
+        <button type="button" class="fichier-fermer" data-fermer aria-label="Fermer">×</button>
+      </header>
+      <div class="fichier-contenu">
+        <h3 id="fichier-titre"></h3>
+        <div id="fichier-texte"></div>
+        <p class="fichier-source" id="fichier-source"></p>
+      </div>
+    </article>
+  </div>
+
+  <script src="contenu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
